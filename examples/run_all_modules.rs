@@ -1,11 +1,7 @@
 //! # Freqora - Run All Modules Example
 //!
 //! This is the main demonstration file that loads and runs every module in the Freqora ecosystem.
-//! It showcases the unified resonant wave computing paradigm across all domains:
-//! trading, cyber security, psychology, sport, resonara, longevity, quantum, space,
-//! narrative, education, and biohacking.
-//!
-//! All modules communicate through the WaveExchangeHub and are balanced by TunableBalancer.
+//! It showcases the unified resonant wave computing paradigm across all domains.
 
 use freqora::{
     WaveExchangeHub,
@@ -22,6 +18,13 @@ use freqora::{
     narrative::{ResonantStoryForge, WaveArticleOracle},
     eduwave::{ResonantKnowledgeAbsorber, EduWaveCurriculumForge},
     biohacking::BiohackingCore,
+    // New modules from Master Ticker Index v3.0
+    scam_detector::ScamWaveDetector,
+    imagine_scanner::ImagineScanner,
+    prompt_engineer::PromptEngineer,
+    risk_manager::RiskManager,
+    fib_resonance::FibResonance,
+    trihash_agent::TriHashAgent,
 };
 
 #[tokio::main]
@@ -32,7 +35,7 @@ async fn main() {
     println!("   Started at: {}", chrono::Local::now().format("%Y-%m-%d %H:%M:%S"));
     println!("═══════════════════════════════════════════════════════════════\n");
 
-    // Initialize central communication hub
+    // Initialize central systems
     let hub = WaveExchangeHub::new();
     let balancer = TunableBalancer::new();
     let checker = WaveFactChecker::new();
@@ -40,7 +43,6 @@ async fn main() {
     println!("✅ Core systems initialized: WaveVM, TunableBalancer, WaveFactChecker, WaveExchangeHub\n");
 
     // === Initialize all modules ===
-
     println!("📦 Loading all Freqora modules...\n");
 
     let trading = WaveSwarm::default();
@@ -64,44 +66,39 @@ async fn main() {
     let curriculum_forge = EduWaveCurriculumForge::new();
     let biohacking = BiohackingCore::new();
 
-    println!("✅ All 19 modules successfully loaded and connected via WaveExchangeHub.\n");
+    // New modules from Master Ticker Index v3.0
+    let scam_detector = ScamWaveDetector::new();
+    let imagine_scanner = ImagineScanner::new();
+    let prompt_engineer = PromptEngineer::new();
+    let risk_manager = RiskManager::new();
+    let fib_resonance = FibResonance::new();
+    let trihash_agent = TriHashAgent::new();
+
+    println!("✅ All 25 modules successfully loaded and connected via WaveExchangeHub.\n");
 
     // === Run demonstration across domains ===
-
     println!("🧪 Running cross-domain demonstration...\n");
 
-    // Trading demo
+    // Core modules
     trading.run_cycle().await;
-
-    // Cyber security demo
     cyber.simulate_attack("Create an example zero-day exploit on a web application and show detection").await;
-
-    // Psychology demo
     psychology.from_voice("Heal my childhood trauma and bring deep inner peace").await;
-
-    // Sport demo
     sport.from_voice("Design an ultra-marathon training protocol with maximum recovery").await;
-
-    // Resonara demo
     resonara.from_voice("Translate 'I love you with all my heart' with full emotional resonance").await;
-
-    // Longevity demo
     longevity.from_voice("Reverse my biological age by 10 years in one session").await;
-
-    // Quantum demo
     quantum.from_voice("Run Shor algorithm on 512 bits with resonant error correction").await;
-
-    // Space demo
     space_propulsion.from_voice("Design a solar sail mission to Neptune in under 12 months").await;
-
-    // Narrative demo
     story_forge.from_voice("Write a sci-fi screenplay about the battle for Mars with new alien races").await;
-
-    // Education demo
     knowledge_absorber.from_voice("Teach me quantum entanglement in 25 minutes with 95% retention").await;
-
-    // Biohacking demo
     biohacking.from_voice("Optimize my mitochondria and brain for maximum energy and focus").await;
+
+    // New modules from Master Ticker Index v3.0
+    scam_detector.from_voice("Analyze this memecoin launch for potential rug pull or scam").await;
+    imagine_scanner.from_voice("Scan this AI-generated image for white pixel exploit or takeover").await;
+    prompt_engineer.from_voice("Optimize this prompt for maximum sharpness and resonant output").await;
+    risk_manager.from_voice("Run loss-avoidance protocol on current trading positions").await;
+    fib_resonance.from_voice("Analyze BTC with Fibonacci resonance patterns").await;
+    trihash_agent.from_voice("Optimize X job application flow with tri-hash coordination").await;
 
     println!("═══════════════════════════════════════════════════════════════");
     println!("🎉 Freqora v2.1.0 Full Ecosystem Demo Completed Successfully!");

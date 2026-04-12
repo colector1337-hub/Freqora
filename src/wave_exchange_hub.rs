@@ -1,29 +1,25 @@
 //! # WaveExchangeHub
 //!
-//! The central nervous system of Freqora.
-//! This module enables real-time resonant communication between all modules
-//! (trading, psychology, cyber, quantum, space, longevity, etc.).
-//!
-//! Modules publish insights as resonant waves. Other modules can subscribe
-//! and receive them instantly. Everything is coupled through interference
-//! and phase-locking — no traditional message queues or JSON APIs.
+//! Central resonant communication hub for the entire Freqora ecosystem.
+//! Allows any module (trading, psychology, cyber, quantum, space, etc.)
+//! to publish and subscribe to insights in real time using resonant waves.
 
 use std::collections::HashMap;
 use tokio::sync::{broadcast, Mutex};
 use crate::wave_vm::Osc;
 
-/// A single resonant insight that can be published and subscribed to
+/// A resonant insight that can be published and received by other modules
 #[derive(Clone, Debug)]
 pub struct ResonantInsight {
-    /// Which module published this insight
+    /// Module that published this insight
     pub source_module: String,
-    /// The actual resonant data (as an oscillator chain)
+    /// The actual resonant data (as an oscillator)
     pub insight_wave: Osc,
     /// Confidence score (0.0 - 1.0)
     pub confidence: f32,
     /// Timestamp of publication
     pub timestamp: u64,
-    /// Human-readable summary
+    /// Short human-readable summary
     pub summary: String,
 }
 
@@ -54,7 +50,7 @@ impl WaveExchangeHub {
 
         let mut channels = self.channels.lock().await;
 
-        // Create channel if it doesn't exist
+        // Create channel for this module if it doesn't exist
         if !channels.contains_key(source_module) {
             let (tx, _) = broadcast::channel(2048);
             channels.insert(source_module.to_string(), tx);
@@ -117,10 +113,6 @@ impl WaveExchangeHub {
                 });
                 handles.push(handle);
             }
-            // Keep all subscriptions alive
-            for handle in handles {
-                let _ = handle.await;
-            }
         });
     }
 
@@ -130,7 +122,7 @@ impl WaveExchangeHub {
         println!("🔧 WaveExchangeHub: Global coupling tuned to {:.3}", self.global_coupling);
     }
 
-    /// Get current status of the hub
+    /// Get current status
     pub async fn status(&self) -> String {
         let channels = self.channels.lock().await;
         format!(

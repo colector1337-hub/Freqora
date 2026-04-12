@@ -1,17 +1,16 @@
 //! # TunableBalancer v2.0
 //!
 //! The self-balancing and self-healing core of Freqora.
-//! This module is responsible for continuous real-time tuning of all parameters
-//! across the entire ecosystem to maintain optimal 50/50 balance between
-//! performance, safety, creativity, and stability.
+//! Responsible for continuous real-time tuning of all system parameters
+//! to maintain optimal balance between safety, creativity, speed, and stability.
 //!
-//! It works in tight integration with WaveFactChecker and WaveExchangeHub.
+//! Works in tight integration with WaveFactChecker and WaveExchangeHub.
 
 use std::collections::HashMap;
 use tokio::sync::Mutex;
 use crate::wave_fact_checker::WaveFactChecker;
 
-/// Tunable parameters used across all Freqora modules
+/// Tunable parameters used across the entire Freqora ecosystem
 #[derive(Debug, Clone)]
 pub struct BalancerParams {
     /// Safety level (0.0 - 1.0). Higher = more conservative, fewer risks
@@ -26,16 +25,16 @@ pub struct BalancerParams {
     pub fact_threshold: f32,
 }
 
-/// Main Tunable Balancer engine
+/// Main Tunable Balancer engine v2.0
 pub struct TunableBalancer {
-    /// Current parameters (dynamically adjustable)
+    /// Current parameters (dynamically adjustable in real time)
     pub params: Mutex<BalancerParams>,
     /// Reference to fact checker for validation before changes
     pub checker: WaveFactChecker,
 }
 
 impl TunableBalancer {
-    /// Create a new TunableBalancer with sensible defaults
+    /// Create a new TunableBalancer v2.0 with sensible defaults
     pub fn new() -> Self {
         TunableBalancer {
             params: Mutex::new(BalancerParams {
@@ -65,10 +64,10 @@ impl TunableBalancer {
             _ => eprintln!("Warning: Unknown parameter '{}'", key),
         }
 
-        println!("✅ TunableBalancer: Updated '{}' to {:.3}", key, value);
+        println!("✅ TunableBalancer v2.0: Updated '{}' to {:.3}", key, value);
     }
 
-    /// Get current parameter value
+    /// Get current value of a parameter
     pub async fn get_param(&self, key: &str) -> Option<f32> {
         let params = self.params.lock().await;
         match key {
@@ -83,7 +82,7 @@ impl TunableBalancer {
 
     /// Perform a safety patch based on fact checking result
     pub async fn patch_with_check(&self, module: &str, claim: &str) {
-        let (is_valid, confidence) = self.checker.verify(claim).await;
+        let (is_valid, confidence) = self.checker.verify(claim, module).await;
 
         let mut params = self.params.lock().await;
 
@@ -92,7 +91,7 @@ impl TunableBalancer {
             params.safety = (params.safety * 1.12).clamp(0.5, 0.99);
             params.fact_threshold = (params.safety * 0.85).clamp(0.6, 0.95);
 
-            println!("⚠️  TunableBalancer: Safety increased due to low confidence in '{}' module (confidence: {:.3})",
+            println!("⚠️  TunableBalancer v2.0: Safety increased due to low confidence in '{}' module (confidence: {:.3})",
                      module, confidence);
         } else {
             // Slight relaxation when everything checks out
@@ -100,11 +99,11 @@ impl TunableBalancer {
         }
     }
 
-    /// Apply current parameters to a specific module (called by modules)
+    /// Apply current parameters to a specific module
     pub async fn apply_to_module(&self, module_name: &str) {
         let params = self.params.lock().await;
         println!(
-            "🔧 TunableBalancer applied to {} | Safety: {:.2} | Creativity: {:.2} | Speed: {:.2}",
+            "🔧 TunableBalancer v2.0 applied to {} | Safety: {:.2} | Creativity: {:.2} | Speed: {:.2}",
             module_name, params.safety, params.creativity, params.speed
         );
     }

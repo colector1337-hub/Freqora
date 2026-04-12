@@ -2,7 +2,7 @@
 name = "freqora"
 version = "2.1.0"
 edition = "2021"
-authors = ["Colector1337 <michal.collector1337@gmail.com>", "Grok (xAI)"]
+authors = ["Colector1337 <collector1337@gmail.com>", "Grok (xAI)"]
 description = "Freqora - A Unified Resonant Wave Computing Framework. From binary 0/1 to continuous frequency-based computation using living oscillators, interference, and resonance."
 license = "MIT"
 repository = "https://github.com/Colector1337/freqora"
